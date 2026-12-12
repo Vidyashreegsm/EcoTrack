@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EcoTrack helps you estimate and track everyday carbon emissions." />
+  <title>EcoTrack — Small actions, lighter footprint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✳</span><span>eco<span class="brand-light">track</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#activity"><span>↗</span> Activity log</a>
+        <a class="nav-link" href="#insights"><span>◉</span> Insights</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><div class="tip-icon">🌱</div><strong>One step at a time</strong><p>Small daily choices can add up to meaningful change.</p></div>
+        <div class="profile"><div class="avatar">ET</div><div><strong>My Eco Journey</strong><small>Personal dashboard</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow">SATURDAY, YOUR PLANET NEEDS YOU</div><h1>Good evening, Earth friend <span>✦</span></h1></div>
+        <div class="top-actions"><span class="live-dot">● Your data stays on this device</span><button class="icon-btn" id="themeBtn" title="Toggle theme">☾</button></div>
+      </header>
+
+      <section id="overview">
+        <div class="hero">
+          <div class="hero-copy"><span class="pill">YOUR IMPACT AT A GLANCE</span><h2>Make your everyday<br><em>choices count.</em></h2><p>Track your activities, understand your footprint, and find simple ways to do better.</p><button class="primary-btn" onclick="document.getElementById('activity').scrollIntoView({behavior:'smooth'})">＋ Log an activity</button></div>
+          <div class="hero-art"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="tree tree-one">♣</div><div class="tree tree-two">♣</div><div class="hero-stat"><span>THIS MONTH</span><strong id="heroTotal">0.0 <small>kg CO₂e</small></strong><small>Estimated emissions</small></div></div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">YOUR DASHBOARD</div><h2>Footprint overview</h2></div><span class="muted" id="monthLabel"></span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total emissions</span><span class="stat-icon green">↗</span></div><strong id="totalStat">0.0 <small>kg</small></strong><p>Estimated this month</p></article>
+          <article class="stat-card"><div class="stat-top"><span>Activities logged</span><span class="stat-icon blue">☷</span></div><strong id="countStat">0</strong><p>Your recorded actions</p></article>
+          <article class="stat-card"><div class="stat-top"><span>Daily average</span><span class="stat-icon orange">◷</span></div><strong id="averageStat">0.0 <small>kg</small></strong><p>Based on days elapsed</p></article>
+          <article class="stat-card"><div class="stat-top"><span>Monthly goal</span><span class="stat-icon purple">◎</span></div><strong id="goalStat">100 <small>kg</small></strong><p><span id="goalProgressText">0%</span> of your goal used</p></article>
+        </div>
+      </section>
+
+      <section class="content-grid" id="activity">
+        <div class="panel activity-panel">
+          <div class="panel-heading"><div><div class="eyebrow">BUILD AWARENESS</div><h2>Log an activity</h2></div><span class="leaf-badge">✳</span></div>
+          <form id="activityForm">
+            <label for="category">Activity category</label>
+            <div class="category-options">
+              <label class="category-option selected"><input type="radio" name="category" value="transport" checked><span>🚲</span><b>Transport</b></label>
+              <label class="category-option"><input type="radio" name="category" value="energy"><span>⚡</span><b>Energy</b></label>
+              <label class="category-option"><input type="radio" name="category" value="food"><span>🥗</span><b>Food</b></label>
+              <label class="category-option"><input type="radio" name="category" value="shopping"><span>🛍️</span><b>Shopping</b></label>
+            </div>
+            <label for="activityType">What did you do?</label>
+            <select id="activityType" required></select>
+            <div class="form-row"><div><label for="quantity" id="quantityLabel">Distance (km)</label><input id="quantity" type="number" min="0.1" step="0.1" placeholder="e.g. 12" required></div><div><label for="date">Date</label><input id="date" type="date" required></div></div>
+            <div class="estimate-box"><span>Estimated impact</span><strong id="estimate">0.00 kg CO₂e</strong></div>
+            <button class="primary-btn full-btn" type="submit">＋ Add to activity log</button>
+            <p class="form-note">Estimates are illustrative averages, not exact measurements.</p>
+          </form>
+        </div>
+
+        <div class="panel log-panel">
+          <div class="panel-heading"><div><div class="eyebrow">YOUR RECENT ACTIONS</div><h2>Activity history</h2></div><button class="text-btn" id="exportBtn">Export CSV ↓</button></div>
+          <div class="filter-row"><input id="searchInput" type="search" placeholder="Search activities…"><select id="filterCategory"><option value="all">All categories</option><option value="transport">Transport</option><option value="energy">Energy</option><option value="food">Food</option><option value="shopping">Shopping</option></select></div>
+          <div id="activityList" class="activity-list"><div class="empty-state"><span>🌿</span><strong>No activities yet</strong><p>Log your first activity to see it here.</p></div></div>
+        </div>
+      </section>
+
+      <section id="insights" class="insights-grid">
+        <div class="panel breakdown-panel"><div class="panel-heading"><div><div class="eyebrow">WHERE IT COMES FROM</div><h2>Category breakdown</h2></div></div><div id="breakdown" class="breakdown"></div></div>
+        <div class="panel goal-panel"><div class="panel-heading"><div><div class="eyebrow">A LITTLE CHALLENGE</div><h2>Monthly goal</h2></div><span class="goal-emoji">🎯</span></div><p>Keep your monthly estimated emissions below your personal target.</p><div class="goal-edit"><label for="goalInput">Your target (kg CO₂e)</label><div><input id="goalInput" type="number" min="1" value="100"><button id="saveGoal" class="secondary-btn">Save</button></div></div><div class="goal-track"><div id="goalBar"></div></div><div class="goal-foot"><span id="goalUsed">0 kg used</span><strong id="goalRemaining">100 kg remaining</strong></div><div class="encouragement" id="encouragement">Every mindful choice is a step in the right direction. 🌱</div></div>
+      </section>
+      <footer>EcoTrack · Built for mindful living <span>Emission factors are simplified educational estimates.</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
